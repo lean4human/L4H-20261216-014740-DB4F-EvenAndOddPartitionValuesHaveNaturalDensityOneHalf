@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "5ce776ff34883ba67677df9b7530bd6e07dfb8e6c470a56a8cad4b91bdd022f0",
       "source": {
-        "revision": "df96b9c1d376df12316dd3be49213d8c06446f74",
+        "revision": "7b297a6c28bfe71fb91c511a365d35774483ac9e",
         "path": "README.md",
-        "sha256": "dc0bd86f1268af96b4bb7b4026a0484d3e6a85815f30967aa2ba702622ca9179",
+        "sha256": "2142c06ff634087927f8fccfa3a801d6e1f69973f2e15982d826324ac702583d",
         "authors": [
           "T. R. Parkin",
           "Daniel Shanks"
