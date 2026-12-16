@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "总和为零时正部件多重集只能为空，故 p(0) 等于一。这个项落入奇值计数。",
+      "clause": "partition-count-including-zero",
+      "conclusion": "自然语言与 Lean 都为每个下标指定同一个分拆数，供随后的偶值与奇值计数使用。",
+      "definitions": "Nat.Partition n 表示部件为正整数、总和为 n 的无序分拆，Fintype.card 计算这个有限类型的基数。",
+      "dependencies": "局部定义 p 依赖 Mathlib 的 Nat.Partition 与 Fintype.card，冻结文件第 6 行给出这一定义。",
+      "hypotheses": "输入唯一限制是下标为自然数。原文所称 unrestricted partitions 对部件大小和重复给出通常的分拆定义。",
+      "nonvacuity": "零有空分拆，每个正整数至少有由其自身构成的单部件分拆，故定义在全部所需下标上有具体对象。",
+      "quantifiers": "分拆函数定义覆盖每个自然数下标，第 466 页以空分拆明确了零的函数值。",
+      "scope_and_credit": "分拆函数及其零点取值来自 Thomas R. Parkin 和 Daniel Shanks 的原刊第 466 页第 1 节。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 为一时总体包含下标零，p(0) 为一，故偶值计数为零。下标 N 始终排除，N 为零的项不影响极限。",
+      "clause": "even-parity-natural-density",
+      "conclusion": "第一个 Tendsto 把偶值计数除以 N 的极限定为二分之一，对应第 468 页式（7）的零型计数。",
+      "definitions": "Even (p n) 等价于分拆数模二余零。集合基数 ncard 是原刊第 467 页定义的零型一位块计数。",
+      "dependencies": "Lean 第 7 至 9 行使用 Even、Set.ncard、实数除法及 Tendsto，所计分拆数沿用第 6 行。",
+      "hypotheses": "条件只有非负整数下标、严格小于截点和分拆数为偶数。除法在实数中进行，分母最终为正。",
+      "nonvacuity": "每个截点恰有 N 个待分类下标。原刊第 467 页给出 500 个下标中有 223 个偶值作为有限实例。",
+      "quantifiers": "对自然数截点 N 取 atTop，集合变量在所有自然数下标中筛取满足 n < N 的项。",
+      "scope_and_credit": "此项归于原刊式（7）的零型一位块频率。Wang 定理 1.1 改进偶值计数下界，结论层次仍为下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 N 为一时唯一纳入的下标是零，空分拆使该项计为奇值。右端点 N 排除在所有计数之外。",
+      "clause": "odd-parity-natural-density",
+      "conclusion": "第二个 Tendsto 把奇值计数除以 N 的极限定为二分之一，对应第 468 页式（7）的一型计数。",
+      "definitions": "Odd (p n) 等价于分拆数模二余一。有限基数就是原刊第 467 页定义的一型一位块计数。",
+      "dependencies": "Lean 第 10 至 12 行使用 Odd、Set.ncard、实数除法与 Tendsto。奇偶两个谓词在同一个自然数分拆函数上判断。",
+      "hypotheses": "筛选条件为自然数下标严格小于截点且分拆数为奇数，随后将分子和分母转为实数。",
+      "nonvacuity": "截点可任意增大，每个正截点的分母为正。原刊第 467 页给出 500 个下标中有 277 个奇值作为有限实例。",
+      "quantifiers": "对任意自然数截点构造奇值计数，再在自然数 atTop 上取极限。下标变量同样从零开始。",
+      "scope_and_credit": "此项归于原刊式（7）的一型一位块频率。Zheng 在附录 A 证明奇值计数的平方根量级下界，Wang 后来改进该下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "分拆下标零计入统计且分到奇类，两类均排除截点。自然数 atTop 忽略截点零，并与正整数极限一致。",
+      "clause": "both-limits-at-infinite-cutoff",
+      "conclusion": "Lean 在两个 Tendsto 之间使用合取，要求存在两种自然密度且二者分别等于二分之一，和题面的连等式含义一致。",
+      "definitions": "奇值和偶值集合互斥且合起来正好是零到截点之前的区间，因此每个正截点下两个比例的和为一。",
+      "dependencies": "合取依赖两条独立写出的极限和同一个局部定义 p。固定 Target.lean 第 7 至 12 行完整包含这两个极限。",
+      "hypotheses": "冻结目标对整个分拆函数作陈述。原刊式（7）的两个渐近式各自换算为同一分母下的自然密度。",
+      "nonvacuity": "atTop 的每条尾部都含无限多个正截点，计数之和为截点。实数邻域极限具体约束两组比例。",
+      "quantifiers": "两个极限均沿自然数截点趋于无穷。原文和两种译写覆盖所有充分大的正整数截点。",
+      "scope_and_credit": "式（7）给出本题范围，式（8）单独提出所有二进制块等频的问题。Ono 与 Swaminathan 定理 1 处理指定二次数列上的无穷出现。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9bdc9905a1c8b31128b2ff33bd759b200228f3a63f92a60a5b324c5299dac047",
+  "repository": "lean4human/L4H-20261216-014740-DB4F-EvenAndOddPartitionValuesHaveNaturalDensityOneHalf",
+  "reviewer_operation": "site-review-Em3JtTrNPCe7y6KVtmc7A4-yDjZ1ncLArn4w5QHxwww",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "逐页核对印刷第 466 至 468 页。第 466 页署名 Thomas R. Parkin and Daniel Shanks，Gupta 表后首段明确提出奇偶等数猜想。第 467 页定义模二位及块计数，明确计入第零块且排除第 N 块。第 468 页式（7）规定零型和一型的一位块计数各渐近于截点的一半。两类在每个正截点相加等于截点，因此原刊的比值表述与两个自然密度极限一致。式（8）另要求所有长度和类型的块各有相应频率。第 7 版原刊引文标明 DOI 且链接的 PDF 第 3 页就是印刷第 468 页，前两页给出署名、问题和计数定义。下载所得 PDF 与给定扫描逐字节一致，结构化提出者和目标作者均与署名一致。Ono–Swaminathan v4 定理 1 处理由规定的平方自由参数及与六互素的正整数给出的二次数列。Zheng 的推论 2 与附录 A 给出奇值计数的平方根量级下界。Wang v2 第 2 页式（1.4）重述猜想，第 4 页定理 1.1 与式（1.14）对两类计数的最小值给出 X 的四分之三次幂除以对数及迭代对数的量级下界。这些引文的已知结论限于指定序列上的无穷出现及计数下界。",
+  "source_digest": "d2e06845f664bb1e7520d95de6e4a0dbee42861535b8bfb07777985d7d02e573",
+  "target_id": "proposition"
+}
