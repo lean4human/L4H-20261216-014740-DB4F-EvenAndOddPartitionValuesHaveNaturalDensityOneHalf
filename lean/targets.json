@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5ce776ff34883ba67677df9b7530bd6e07dfb8e6c470a56a8cad4b91bdd022f0",
-      "source": {
-        "revision": "edf03699a49f7be14fe7b97d57008e46cce19ef4",
-        "path": "README.md",
-        "sha256": "d2e06845f664bb1e7520d95de6e4a0dbee42861535b8bfb07777985d7d02e573",
-        "authors": [
-          "Thomas R. Parkin",
-          "Daniel Shanks"
-        ],
-        "locator": "Section 1, p. 466, first paragraph after Gupta’s table. Section 2, pp. 467–468, equation (7), states that the even and odd counts are each asymptotic to half the number of indices.",
-        "prior_credit": "Parkin and Shanks proposed the equal-density conjecture. Ono and Swaminathan restated it and proved that both parities occur infinitely often along the quadratic sequences in their Theorem 1. Qi-Yang Zheng improved the lower bound for the count of odd values. Liuquan Wang's Theorem 1.1 later improved the lower bounds for both parity counts."
-      },
       "reading": {
         "en": {
           "statement": "The sets of nonnegative integers for which the partition number is even and odd each have natural density one half. With $N$ tending to infinity through positive integers, both limits exist and satisfy\n\n$$\n\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in\\mathbb{Z}_{\\ge 0}:n<N,\\ p(n)\\equiv 0\\pmod{2}\\}}{N}\n=\n\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in\\mathbb{Z}_{\\ge 0}:n<N,\\ p(n)\\equiv 1\\pmod{2}\\}}{N}\n=\\frac12.\n$$",
@@ -36,7 +23,44 @@
           "title": "Parkin–Shanks 猜想（分拆数的奇偶密度）",
           "value": "这个猜想问，在非负整数的初始区间不断扩大时，分拆数为奇数和为偶数的比例是否都趋于二分之一。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "每个截点的区间为零到截点之前。零的分拆数为一，因此截点为一时奇值计数为一，偶值计数为零。截点为零只涉及序列的一个初始位置，在 atTop 上可以略去。",
+        "correspondence": {
+          "conclusion": "偶值计数和奇值计数各除以截点后，两个实数序列都趋于二分之一。Lean 分别给出两个 Tendsto 并取合取。",
+          "correspondence": "两种奇偶性互斥且穷尽，每个正截点下两计数相加等于截点。将式（7）中的各项除以截点得到冻结稿两个极限。Lean 的 Even 和 Odd 对应模二的两个余数。",
+          "definitions": "分拆数是无序正整数分拆的数目，空分拆使零的分拆数为一。Lean 用 Nat.Partition n 的有限类型基数定义 p。",
+          "hypotheses": "每个截点沿正整数趋于无穷，统计其下所有非负整数。Lean 以自然数上的 atTop 表达同一极限，因为截点最终严格大于零。",
+          "reviewer": "site-review-Em3JtTrNPCe7y6KVtmc7A4-yDjZ1ncLArn4w5QHxwww",
+          "scope": "目标取式（7）的两个一位频率。式（8）另对每个长度和每个二进制块提出频率要求，当长度至少为二时还涉及连续位之间的分布。",
+          "source_statement": "第 466 页 Gupta 表后首段猜测奇偶计数之比趋于 1。第 467 页定义计数，第 468 页式（7）将两类计数各写为与下标总数的一半渐近等价。"
+        },
+        "dependencies": "目标仅导入 Mathlib 并使用其自然数分拆、有限基数、奇偶性和滤子极限定义。对应关系依据原刊第 466 至 468 页及冻结源码。",
+        "domains": "截点和分拆下标均为自然数，计数是有限集合的基数，计数和截点转为实数后作除法。",
+        "evidence": {
+          "audit_sha256": "9b3ba41f5672344072295280eebc3ec995fe201ec905c1851fdbbbe78e5bba8e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9bdc9905a1c8b31128b2ff33bd759b200228f3a63f92a60a5b324c5299dac047"
+        },
+        "nonvacuity": "atTop 上有任意大的自然数截点，每个正截点的区间恰有该截点数目的下标。合取中的两个实数极限都要求收敛到指定值。",
+        "preparer": "site-publication-edf03699a49f7be14fe7b97d57008e46cce19ef4",
+        "reviewer": "site-review-Em3JtTrNPCe7y6KVtmc7A4-yDjZ1ncLArn4w5QHxwww",
+        "source_sha256": "d2e06845f664bb1e7520d95de6e4a0dbee42861535b8bfb07777985d7d02e573",
+        "target_digest": "5ce776ff34883ba67677df9b7530bd6e07dfb8e6c470a56a8cad4b91bdd022f0"
+      },
+      "source": {
+        "authors": [
+          "Thomas R. Parkin",
+          "Daniel Shanks"
+        ],
+        "locator": "Section 1, p. 466, first paragraph after Gupta’s table. Section 2, pp. 467–468, equation (7), states that the even and odd counts are each asymptotic to half the number of indices.",
+        "path": "README.md",
+        "prior_credit": "Parkin and Shanks proposed the equal-density conjecture. Ono and Swaminathan restated it and proved that both parities occur infinitely often along the quadratic sequences in their Theorem 1. Qi-Yang Zheng improved the lower bound for the count of odd values. Liuquan Wang's Theorem 1.1 later improved the lower bounds for both parity counts.",
+        "revision": "edf03699a49f7be14fe7b97d57008e46cce19ef4",
+        "sha256": "d2e06845f664bb1e7520d95de6e4a0dbee42861535b8bfb07777985d7d02e573"
+      },
+      "state": "ready",
+      "target_digest": "5ce776ff34883ba67677df9b7530bd6e07dfb8e6c470a56a8cad4b91bdd022f0"
     }
   }
 }
