@@ -15,14 +15,14 @@
       "state": "preparing",
       "target_digest": "5ce776ff34883ba67677df9b7530bd6e07dfb8e6c470a56a8cad4b91bdd022f0",
       "source": {
-        "revision": "7b297a6c28bfe71fb91c511a365d35774483ac9e",
+        "revision": "edf03699a49f7be14fe7b97d57008e46cce19ef4",
         "path": "README.md",
-        "sha256": "2142c06ff634087927f8fccfa3a801d6e1f69973f2e15982d826324ac702583d",
+        "sha256": "d2e06845f664bb1e7520d95de6e4a0dbee42861535b8bfb07777985d7d02e573",
         "authors": [
-          "T. R. Parkin",
+          "Thomas R. Parkin",
           "Daniel Shanks"
         ],
-        "locator": "Pages 466–480. The attribution and exact statement are attested by Ono and Swaminathan, arXiv:2509.09553v4, page 1, Section 1, and reference [25]. The exact location in the 1967 article remains to be verified.",
+        "locator": "Section 1, p. 466, first paragraph after Gupta’s table. Section 2, pp. 467–468, equation (7), states that the even and odd counts are each asymptotic to half the number of indices.",
         "prior_credit": "Parkin and Shanks proposed the equal-density conjecture. Ono and Swaminathan restated it and proved that both parities occur infinitely often along the quadratic sequences in their Theorem 1. Qi-Yang Zheng improved the lower bound for the count of odd values. Liuquan Wang's Theorem 1.1 later improved the lower bounds for both parity counts."
       },
       "reading": {
