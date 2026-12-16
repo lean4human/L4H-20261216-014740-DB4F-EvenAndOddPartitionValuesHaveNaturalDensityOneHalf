@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-014740-DB4F-EvenAndOddPartitionValuesHaveNaturalDensityOneHalf",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5ce776ff34883ba67677df9b7530bd6e07dfb8e6c470a56a8cad4b91bdd022f0",
+      "source": {
+        "revision": "df96b9c1d376df12316dd3be49213d8c06446f74",
+        "path": "README.md",
+        "sha256": "dc0bd86f1268af96b4bb7b4026a0484d3e6a85815f30967aa2ba702622ca9179",
+        "authors": [
+          "T. R. Parkin",
+          "Daniel Shanks"
+        ],
+        "locator": "Pages 466–480. The attribution and exact statement are attested by Ono and Swaminathan, arXiv:2509.09553v4, page 1, Section 1, and reference [25]. The exact location in the 1967 article remains to be verified.",
+        "prior_credit": "Parkin and Shanks proposed the equal-density conjecture. Ono and Swaminathan restated it and proved that both parities occur infinitely often along the quadratic sequences in their Theorem 1. Qi-Yang Zheng improved the lower bound for the count of odd values. Liuquan Wang's Theorem 1.1 later improved the lower bounds for both parity counts."
+      },
+      "reading": {
+        "en": {
+          "statement": "The sets of nonnegative integers for which the partition number is even and odd each have natural density one half. With $N$ tending to infinity through positive integers, both limits exist and satisfy\n\n$$\n\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in\\mathbb{Z}_{\\ge 0}:n<N,\\ p(n)\\equiv 0\\pmod{2}\\}}{N}\n=\n\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in\\mathbb{Z}_{\\ge 0}:n<N,\\ p(n)\\equiv 1\\pmod{2}\\}}{N}\n=\\frac12.\n$$",
+          "title": "Parkin–Shanks conjecture on the parity of the partition function",
+          "value": "It asks whether exactly half of all nonnegative integers have even partition numbers in the limit, with the other half having odd partition numbers."
+        },
+        "zh": {
+          "statement": "使分拆数为偶数和为奇数的非负整数集合，分别具有二分之一的自然密度。令 $N$ 沿正整数趋于无穷，下面两个极限均存在且满足\n\n$$\n\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in\\mathbb{Z}_{\\ge 0}:n<N,\\ p(n)\\equiv 0\\pmod{2}\\}}{N}\n=\n\\lim_{N\\to\\infty}\\frac{\\#\\{n\\in\\mathbb{Z}_{\\ge 0}:n<N,\\ p(n)\\equiv 1\\pmod{2}\\}}{N}\n=\\frac12.\n$$",
+          "title": "Parkin–Shanks 猜想（分拆数的奇偶密度）",
+          "value": "这个猜想问，在非负整数的初始区间不断扩大时，分拆数为奇数和为偶数的比例是否都趋于二分之一。"
+        }
+      }
+    }
+  }
 }
